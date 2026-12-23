@@ -3,7 +3,7 @@ const byId = (id) => document.getElementById(id);
 const gate = byId('gate');
 const enterButton = byId('enter');
 const music = byId('music');
-const musicSource = 'https://www.youtube-nocookie.com/embed/MVZm8bWnUV8?autoplay=1&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0';
+const musicSource = 'https://www.youtube.com/embed/MVZm8bWnUV8?autoplay=1&mute=0&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0&origin=https%3A%2F%2Farya070104.github.io';
 
 function startMusic(restart = false) {
   if (restart || !music.src) music.src = musicSource;

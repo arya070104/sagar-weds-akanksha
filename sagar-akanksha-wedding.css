@@ -1514,22 +1514,22 @@ a.btn:hover,
 
 .mantra-source {
   margin: 0 0 .45rem;
-  color: #e2c77f;
-  font: 500 .68rem/1.4 'DM Sans', sans-serif;
-  letter-spacing: .09em;
+  color: #ffda83;
+  font: 600 .82rem/1.5 'Noto Sans Devanagari', sans-serif;
+  letter-spacing: .01em;
 }
 
 .mantra-verse {
   margin: 0 auto .5rem;
-  color: #fff0cf;
-  font-size: clamp(1rem, 2.3vw, 1.25rem);
-  line-height: 1.85;
+  color: #fff0bd;
+  font: 600 clamp(1.1rem, 2.4vw, 1.4rem)/1.85 'Noto Sans Devanagari', sans-serif;
+  text-shadow: 0 1px 12px #edc66a24;
 }
 
 .mantra-meaning {
   margin: 0 auto;
-  color: #d9c7bb;
-  font-size: .92rem;
+  color: #fff7ec;
+  font: 400 1rem/1.75 'Noto Sans Devanagari', sans-serif;
 }
 
 .functions > .ev {
@@ -1559,15 +1559,17 @@ a.btn:hover,
   }
 
   .mantra-source {
-    font-size: .62rem;
+    font-size: .76rem;
   }
 
   .mantra-verse {
-    font-size: 1rem;
+    font-size: clamp(1.02rem, 4.6vw, 1.2rem);
+    line-height: 1.9;
   }
 
   .mantra-meaning {
-    font-size: .82rem;
+    font-size: .92rem;
+    line-height: 1.75;
   }
 
   .functions > .ev {
@@ -1575,6 +1577,42 @@ a.btn:hover,
     font-size: 1.02rem;
     line-height: 1.5;
     text-align: center;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Give every Sanskrit and Hindi shlok the same readable type and contrast. */
+.mahamrityunjaya,
+.ganesh-shlok,
+.mantras,
+.mantras::after {
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+}
+
+.mahamrityunjaya,
+.ganesh-shlok {
+  color: #ffedc2;
+  font-weight: 500;
+  text-shadow: 0 1px 10px #10090d88;
+  line-height: 1.65;
+}
+
+.mahamrityunjaya {
+  font-size: clamp(.78rem, 2.2vw, .96rem);
+}
+
+.ganesh-shlok {
+  font-size: clamp(.78rem, 2.1vw, .94rem);
+}
+
+@media (max-width: 600px) {
+  .mahamrityunjaya,
+  .ganesh-shlok {
+    font-size: .78rem;
+    line-height: 1.65;
+  }
+
+  .mantra-verse {
     overflow-wrap: anywhere;
   }
 }
