@@ -622,18 +622,25 @@ a:focus-visible,
 }
 
 .functions::before {
-  opacity: .24;
   z-index: 0;
-  background-image: linear-gradient(180deg, rgb(52 24 35 / 42%), rgb(52 24 35 / 68%)),
-    url('https://commons.wikimedia.org/wiki/Special:FilePath/Shri_Ram_Barat_Vidisha_2025_11.jpg?width=900');
-  background-position: center, center 42%;
-  background-size: cover;
-  animation: baraat-drift 32s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, rgb(42 24 35 / 66%), rgb(42 24 35 / 86%));
 }
 
 .functions > * {
   position: relative;
   z-index: 1;
+}
+
+.functions > .baraat-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  opacity: .28;
+  pointer-events: none;
 }
 
 .mantras::after {
@@ -706,6 +713,67 @@ h2,
 .mantra-meaning,
 .mantra-source {
   font-family: 'DM Sans', Arial, sans-serif;
+}
+
+#dateReveal {
+  display: block;
+  width: min(100%, 19rem);
+  min-height: 3.4rem;
+  margin: 1.2rem auto .6rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--gold-light);
+  border-radius: .65rem;
+  background: linear-gradient(120deg, #54384a, #392838 50%, #54384a);
+  color: #f6d99b;
+  font: 600 1rem/1.4 'DM Sans', Arial, sans-serif;
+  cursor: pointer;
+}
+
+#dateReveal:hover,
+#dateReveal:focus-visible {
+  border-color: #f4d99f;
+  box-shadow: 0 0 0 3px #d4ae6833;
+}
+
+#dateReveal[hidden],
+#dateText[hidden],
+#count[hidden] {
+  display: none !important;
+}
+
+.date-text.date-visible {
+  height: auto;
+  margin: 1rem auto .5rem;
+  animation: date-arrive .35s ease-out both;
+}
+
+@keyframes date-arrive {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .functions > .baraat-image {
+    opacity: .2;
+  }
+
+  body::before,
+  body::after,
+  .cover-art::before,
+  .glass-highlight::before,
+  .diyas i {
+    animation: none;
+  }
+
+  #toran {
+    display: none;
+  }
+
+  .motion-ready main section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 @media (max-width: 600px) {

@@ -56,20 +56,13 @@
         <p>
           D/o Smt. Raj Rani Verma &amp; Shri Rakesh Verma, Bari, Dholpur (Raj.)
         </p>
-        <p>
-          Scratch the gold to reveal the date
-        </p>
-        <div class="date-reveal">
-          <h2 class="date-text">
-            Friday, 12 February 2027
-          </h2>
-          <canvas id="scratch" class="scratch-layer" width="300" height="80" tabindex="0" role="button" aria-label="Reveal the wedding date"></canvas>
-        </div>
+        <button class="date-reveal" id="dateReveal" aria-expanded="false" aria-controls="dateText">Tap to reveal the wedding date</button>
+        <h2 class="date-text" id="dateText" hidden>Friday, 12 February 2027</h2>
         <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sagar+weds+Akanksha&amp;dates=20270212T133000Z/20270212T183000Z&amp;location=Deewan+Palace,+Sector+69,+Gurugram">Save the date</a>
         <button class="btn" id="shower">
           Shower flowers
         </button>
-        <div id="count" aria-label="Time left until the barat">
+        <div id="count" aria-label="Time left until the barat" hidden>
         </div>
         <div class="diyas" aria-hidden="true">
           <i></i><i></i><i></i>
@@ -82,8 +75,19 @@
           <p class="mantra-verse">सुमङ्गलीरियं वधूरिमां समेत पश्यत।<br>सौभाग्यमस्यै दत्त्वायाथास्तं वि परेतन॥</p>
           <p class="mantra-meaning">इस मंगलमयी वधू को आशीर्वाद दें और उसके जीवन में सौभाग्य की कामना करें।</p>
         </article>
+        <article class="mantra-card">
+          <p class="mantra-source">गणेश मंत्र</p>
+          <p class="mantra-verse">ॐ गं गणपतये नमः॥</p>
+          <p class="mantra-meaning">श्री गणेश जी को नमन; वे हमारे सभी मंगल कार्यों को निर्विघ्न पूर्ण करें।</p>
+        </article>
+        <article class="mantra-card">
+          <p class="mantra-source">शांति मंत्र</p>
+          <p class="mantra-verse">सर्वे भवन्तु सुखिनः।<br>सर्वे सन्तु निरामयाः॥<br>सर्वे भद्राणि पश्यन्तु।<br>मा कश्चिद् दुःखभाग्भवेत्॥</p>
+          <p class="mantra-meaning">सब सुखी और निरोग रहें, सबका जीवन मंगलमय हो।</p>
+        </article>
       </section>
       <section class="functions">
+        <img class="baraat-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Shri_Ram_Barat_Vidisha_2025_11.jpg/900px-Shri_Ram_Barat_Vidisha_2025_11.jpg" alt="श्री राम बारात की शोभायात्रा" loading="lazy" decoding="async">
         <h2>
           Wedding functions
         </h2>
