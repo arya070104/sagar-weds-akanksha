@@ -1704,45 +1704,224 @@ a.btn:hover,
   }
 }
 
-.rituals-banner {
-  width: min(100%, 48rem);
-  margin: 0 auto 1.4rem;
-  overflow: hidden;
-  border: 1px solid #d9bd7b99;
-  border-radius: .9rem;
-  background: #2b1a23;
-  box-shadow: 0 14px 38px #110a1080;
-}
-
-.rituals-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.rituals-banner figcaption {
-  padding: .45rem .8rem;
-  color: #ffe2a0;
-  font: 600 .88rem/1.6 'Noto Sans Devanagari', sans-serif;
-}
-
 .event-image {
   background: #412b2d;
   filter: saturate(.92) contrast(1.03);
 }
 
-@media (max-width: 600px) {
-  .rituals-banner {
+
+/* Responsive cover and content: keep every item inside narrow and short viewports. */
+html {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  overflow-wrap: anywhere;
+}
+
+#gate {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(.75rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+  place-items: safe center;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cover-frame {
+  box-sizing: border-box;
+  width: min(100%, 42rem);
+  max-height: none;
+  min-width: 0;
+  margin: auto 0;
+  overflow: visible;
+  padding: clamp(.75rem, 3.2svh, 2.6rem) clamp(.8rem, 5vw, 3rem);
+}
+
+.cover-art {
+  width: clamp(7.5rem, 22vw, 11rem);
+  aspect-ratio: 1.12;
+  margin: .35rem auto .55rem;
+  border: 1px solid #d4ae68b3;
+  border-radius: 1.2rem;
+  background: linear-gradient(145deg, #f5e6c9, #d5b581);
+  box-shadow: 0 0 0 5px #d4ae6826, 0 8px 25px #10090d80;
+}
+
+.cover-art::before {
+  display: none;
+}
+
+.cover-deity {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cover-names {
+  max-width: 100%;
+  font-size: clamp(1.55rem, 6.1vw, 3.55rem);
+  overflow-wrap: anywhere;
+}
+
+.cover-blessing,
+.cover-gajanan,
+.mahamrityunjaya,
+.ganesh-shlok,
+.cover-invitation,
+.cover-date,
+.cover-location {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+#enter {
+  max-width: 100%;
+  min-height: 2.9rem;
+  touch-action: manipulation;
+}
+
+main,
+main section,
+.functions > .ev,
+.event-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.functions > .ev {
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+}
+
+.event-copy,
+.event-copy a {
+  overflow-wrap: anywhere;
+}
+
+.event-image {
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 420px) {
+  #gate {
+    padding-right: max(.65rem, env(safe-area-inset-right));
+    padding-left: max(.65rem, env(safe-area-inset-left));
+  }
+
+  .cover-frame {
+    padding-right: clamp(.65rem, 4vw, 1rem);
+    padding-left: clamp(.65rem, 4vw, 1rem);
+  }
+
+  .cover-art {
+    width: clamp(6.25rem, 28vw, 7.5rem);
+    border-radius: .9rem;
+  }
+
+  .cover-names {
+    font-size: clamp(1.45rem, 7.4vw, 2rem);
+    line-height: 1.08;
+  }
+
+  .cover-date {
     margin-bottom: 1rem;
   }
 
-  .rituals-banner img {
-    aspect-ratio: 4 / 3;
+  main section.arch {
+    padding-right: .75rem;
+    padding-left: .75rem;
   }
 
-  .rituals-banner figcaption {
-    font-size: .82rem;
+  .functions > .ev {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 720px) {
+  .cover-frame {
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+  }
+
+  .cover-blessing,
+  .cover-gajanan {
+    margin-bottom: .15rem;
+  }
+
+  .cover-art {
+    width: clamp(5.75rem, 14svh, 8rem);
+    margin-top: .1rem;
+    margin-bottom: .15rem;
+  }
+
+  .mahamrityunjaya,
+  .ganesh-shlok {
+    margin-top: .12rem;
+    margin-bottom: .28rem;
+    font-size: clamp(.67rem, 1.8svh, .84rem);
+    line-height: 1.45;
+  }
+
+  .cover-names {
+    margin: .3rem 0 .4rem;
+    font-size: clamp(1.55rem, 5.6vw, 2.65rem);
+  }
+
+  .cover-rule {
+    margin: .3rem auto;
+  }
+
+  .cover-date {
+    margin-bottom: .65rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .cover-intro,
+  .cover-location {
+    margin-bottom: .2rem;
+    font-size: .58rem;
+  }
+
+  .cover-art {
+    width: 4.8rem;
+    aspect-ratio: 1.12;
+  }
+
+  .mahamrityunjaya,
+  .ganesh-shlok {
+    font-size: .65rem;
+    line-height: 1.35;
+  }
+
+  .cover-names {
+    margin: .15rem 0 .25rem;
+    font-size: clamp(1.25rem, 4.8vw, 1.75rem);
+  }
+
+  .cover-invitation,
+  .cover-date {
+    font-size: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gate,
+  .cover-frame,
+  #enter,
+  #enter span {
+    scroll-behavior: auto;
+    transition-duration: .01ms;
   }
 }
