@@ -3,10 +3,17 @@ const byId = (id) => document.getElementById(id);
 const gate = byId('gate');
 const enterButton = byId('enter');
 const music = byId('music');
+const localMusic = byId('localMusic');
 const musicSource = 'https://www.youtube.com/embed/MVZm8bWnUV8?autoplay=1&mute=0&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0&origin=https%3A%2F%2Farya070104.github.io';
 
-function startMusic(restart = false) {
+function startYoutube(restart = false) {
   if (restart || !music.src) music.src = musicSource;
+}
+
+function startMusic(restart = false) {
+  localMusic.play().then(() => {
+    music.removeAttribute('src');
+  }).catch(() => startYoutube(restart));
 }
 
 startMusic();
@@ -21,6 +28,7 @@ enterButton.addEventListener('click', () => {
 const dateButton = byId('dateReveal');
 const dateText = byId('dateText');
 const countdown = byId('count');
+const inviteDetails = byId('inviteDetails');
 let countdownTimer;
 
 function updateCountdown() {
@@ -38,6 +46,7 @@ dateButton.addEventListener('click', () => {
   dateText.hidden = false;
   dateText.classList.add('date-visible');
   dateButton.setAttribute('aria-expanded', 'true');
+  inviteDetails.hidden = false;
   countdown.hidden = false;
   updateCountdown();
   countdownTimer = window.setInterval(updateCountdown, 1000);

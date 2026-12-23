@@ -10,7 +10,7 @@
     <meta name="description" content="You are warmly invited to celebrate the wedding of Dr. Sagar Arya and Dr. Akanksha Verma, February 12, 2027, in Gurugram.">
     <meta name="claude:search" content="An animated wedding invitation. Guests open palace doors, hear music, see falling petals, a countdown, the function schedule, venue map links and RSVP names. Deep maroon and marigold design.">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="sagar-akanksha-wedding.css?v=rev4">
+    <link rel="stylesheet" href="sagar-akanksha-wedding.css?v=rev6">
   </head>
   <body class="cover-active">
     <div id="gate" class="cover">
@@ -32,7 +32,8 @@
         <span class="glass-highlight" aria-hidden="true"></span>
       </div>
     </div>
-    <iframe id="music" class="music-player" title="Silsila instrumental music" src="https://www.youtube.com/embed/MVZm8bWnUV8?autoplay=1&amp;mute=0&amp;controls=0&amp;loop=1&amp;playlist=MVZm8bWnUV8&amp;playsinline=1&amp;rel=0&amp;origin=https%3A%2F%2Farya070104.github.io" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>
+    <audio id="localMusic" src="assets/wedding-instrumental.mp3" preload="none" loop></audio>
+    <iframe id="music" class="music-player" title="Wedding instrumental music" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="eager"></iframe>
     <canvas id="c"></canvas>
     <div id="toran">
     </div>
@@ -57,20 +58,22 @@
         <p>
           D/o Smt. Raj Rani Verma &amp; Shri Rakesh Verma, Bari, Dholpur (Raj.)
         </p>
-        <button class="date-reveal" id="dateReveal" aria-expanded="false" aria-controls="dateText">Tap the date card to reveal the date</button>
+        <button class="date-reveal" id="dateReveal" aria-expanded="false" aria-controls="dateText inviteDetails">Tap to reveal the wedding date and invitation</button>
         <h2 class="date-text" id="dateText" hidden>Friday, 12 February 2027</h2>
+      </section>
+      <div id="inviteDetails" hidden>
+      <section class="invite-controls" aria-label="Wedding date and countdown">
         <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sagar+weds+Akanksha&amp;dates=20270212T133000Z/20270212T183000Z&amp;location=Deewan+Palace,+Sector+69,+Gurugram">Save the date</a>
-        <button class="btn" id="shower">
-          Shower flowers
-        </button>
-        <div id="count" aria-label="Time left until the barat" hidden>
-        </div>
-        <div class="diyas" aria-hidden="true">
-          <i></i><i></i><i></i>
-        </div>
+        <button class="btn" id="shower">Shower flowers</button>
+        <div id="count" aria-label="Time left until the barat"></div>
+        <div class="diyas" aria-hidden="true"><i></i><i></i><i></i></div>
       </section>
       <section class="mantras" lang="hi">
         <h2>मंगल वचन</h2>
+        <figure class="ramayana-folio">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Folio_from_a_Ramayana_manuscript%2C_text_in_Devanagari.jpg" alt="18वीं शताब्दी की रामायण पांडुलिपि का देवनागरी पाठ सहित चित्रित पृष्ठ" loading="lazy" decoding="async">
+          <figcaption>अठारहवीं शताब्दी की रामायण पांडुलिपि · देवनागरी पाठ</figcaption>
+        </figure>
         <article class="mantra-card">
           <p class="mantra-source">ऋग्वेद · विवाह सूक्त १०.८५.३३</p>
           <p class="mantra-verse">सुमङ्गलीरियं वधूरिमां समेत पश्यत।<br>सौभाग्यमस्यै दत्त्वायाथास्तं वि परेतन॥</p>
@@ -93,16 +96,20 @@
           Wedding functions
         </h2>
         <div class="ev">
-          <b>Haldi</b>Thursday, 11 February, 10 am onwards<br>Krishna Mandir, Sector 10A, Gurugram, Haryana 122001
+          <img class="event-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Wedding_Haldi.jpg/960px-Wedding_Haldi.jpg" alt="हल्दी समारोह में दुल्हन" loading="lazy" decoding="async">
+          <div class="event-copy"><b>Haldi</b>Thursday, 11 February, 10 am onwards<br>Krishna Mandir, Sector 10A, Gurugram, Haryana 122001</div>
         </div>
         <div class="ev">
-          <b>Mehndi and Sangeet</b>Thursday, 11 February, 7 pm onwards<br>Krishna Mandir, Sector 10A, Gurugram, Haryana 122001
+          <img class="event-image" src="https://upload.wikimedia.org/wikipedia/commons/8/88/Mehndi_ceremony.jpg" alt="दुल्हन के हाथों पर मेहंदी लगाती कलाकार" loading="lazy" decoding="async">
+          <div class="event-copy"><b>Mehndi and Sangeet</b>Thursday, 11 February, 7 pm onwards<br>Krishna Mandir, Sector 10A, Gurugram, Haryana 122001</div>
         </div>
         <div class="ev">
-          <b>Barat departure</b>Friday, 12 February, 7 pm onwards<br>From our residence, H. No. 1068/A, Sector 10A, Gurugram
+          <img class="event-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Shri_Ram_Barat_Vidisha_2025_11.jpg/960px-Shri_Ram_Barat_Vidisha_2025_11.jpg" alt="श्री राम बारात की शोभायात्रा" loading="lazy" decoding="async">
+          <div class="event-copy"><b>Barat departure</b>Friday, 12 February, 7 pm onwards<br>From our residence, H. No. 1068/A, Sector 10A, Gurugram</div>
         </div>
         <div class="ev">
-          <b>Dinner</b>Friday, 12 February, 8 pm<br>Deewan Palace, Near Tulip Chowk, Sector 69, Gurugram, Haryana 122101<br><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps?cid=3404901022677269295">Get directions to Deewan Palace</a>
+          <img class="event-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/The_marriage_ceremony_of_Rama_and_Sita.jpg/960px-The_marriage_ceremony_of_Rama_and_Sita.jpg" alt="अठारहवीं शताब्दी की राम और सीता के विवाह की चित्रकला" loading="lazy" decoding="async">
+          <div class="event-copy"><b>Dinner and wedding</b>Friday, 12 February, 8 pm<br>Deewan Palace, Near Tulip Chowk, Sector 69, Gurugram, Haryana 122101<br><a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps?cid=3404901022677269295">Get directions to Deewan Palace</a></div>
         </div>
       </section>
       <section>
@@ -119,7 +126,8 @@
           Shubham, Sourabh, Ravi, Sarthak, Kanha, Raghav, Ayush, Rudra, Veer, Beeru, Raghav<br>&amp; all Verma family
         </p>
       </section>
+      </div>
     </main>
-    <script src="sagar-akanksha-wedding.js?v=rev4" defer></script>
+    <script src="sagar-akanksha-wedding.js?v=rev6" defer></script>
   </body>
 </html>
