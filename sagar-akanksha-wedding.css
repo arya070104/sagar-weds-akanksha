@@ -1597,6 +1597,25 @@ a.btn:hover,
   line-height: 1.65;
 }
 
+.cover-blessing {
+  margin-bottom: .22rem;
+  color: #ffdb85;
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  font-size: clamp(.88rem, 2.4vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.cover-gajanan {
+  margin: 0 auto .45rem;
+  color: #fff0c2;
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+  font-size: clamp(.85rem, 2.2vw, 1rem);
+  font-weight: 600;
+  line-height: 1.6;
+  text-shadow: 0 1px 10px #10090d88;
+}
+
 .mahamrityunjaya {
   font-size: clamp(.78rem, 2.2vw, .96rem);
 }
@@ -1607,9 +1626,14 @@ a.btn:hover,
 
 @media (max-width: 600px) {
   .mahamrityunjaya,
-  .ganesh-shlok {
+  .ganesh-shlok,
+  .cover-gajanan {
     font-size: .78rem;
     line-height: 1.65;
+  }
+
+  .cover-blessing {
+    font-size: .88rem;
   }
 
   .mantra-verse {
