@@ -400,17 +400,6 @@ main section:last-child > p {
   object-fit: cover;
 }
 
-.music-player {
-  position: fixed;
-  left: -400px;
-  bottom: 0;
-  width: 320px;
-  height: 200px;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
 .cover-names {
   margin: .85rem 0 1.1rem;
   color: var(--wine);
@@ -1712,5 +1701,48 @@ a.btn:hover,
 
   .mantra-verse {
     overflow-wrap: anywhere;
+  }
+}
+
+.rituals-banner {
+  width: min(100%, 48rem);
+  margin: 0 auto 1.4rem;
+  overflow: hidden;
+  border: 1px solid #d9bd7b99;
+  border-radius: .9rem;
+  background: #2b1a23;
+  box-shadow: 0 14px 38px #110a1080;
+}
+
+.rituals-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rituals-banner figcaption {
+  padding: .45rem .8rem;
+  color: #ffe2a0;
+  font: 600 .88rem/1.6 'Noto Sans Devanagari', sans-serif;
+}
+
+.event-image {
+  background: #412b2d;
+  filter: saturate(.92) contrast(1.03);
+}
+
+@media (max-width: 600px) {
+  .rituals-banner {
+    margin-bottom: 1rem;
+  }
+
+  .rituals-banner img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .rituals-banner figcaption {
+    font-size: .82rem;
   }
 }

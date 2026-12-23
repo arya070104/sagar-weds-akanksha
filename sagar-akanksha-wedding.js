@@ -2,23 +2,15 @@ const byId = (id) => document.getElementById(id);
 
 const gate = byId('gate');
 const enterButton = byId('enter');
-const music = byId('music');
 const localMusic = byId('localMusic');
-const musicSource = 'https://www.youtube.com/embed/MVZm8bWnUV8?autoplay=1&mute=0&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0&origin=https%3A%2F%2Farya070104.github.io';
 
-function startYoutube(restart = false) {
-  if (restart || !music.src) music.src = musicSource;
-}
-
-function startMusic(restart = false) {
-  localMusic.play().then(() => {
-    music.removeAttribute('src');
-  }).catch(() => startYoutube(restart));
+function startMusic() {
+  localMusic.play().catch(() => {});
 }
 
 startMusic();
 enterButton.addEventListener('click', () => {
-  startMusic(true);
+  startMusic();
   if ('vibrate' in navigator) navigator.vibrate(30);
   gate.classList.add('open');
   document.body.classList.remove('cover-active');
