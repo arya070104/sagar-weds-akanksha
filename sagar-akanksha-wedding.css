@@ -592,6 +592,13 @@ a:focus-visible,
   }
 }
 
+@media (max-width: 600px), (prefers-reduced-motion: reduce) {
+  .functions::before,
+  .mantras::after {
+    animation: none;
+  }
+}
+
 /* Gentle devotional atmosphere and fluid interactions. */
 .mantras,
 .functions {

@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
             for(let i=0;i<15;i++){const s=document.createElement('span');for(let j=0;j<(i%2?3:i%7?5:9);j++){const f=new Image();f.src=flower;f.alt='';s.append(f)}$('toran').append(s)}
             const c=$('c'),g=c.getContext('2d');let W,H;
             const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
-            const P=Array.from({length:36},()=>({x:Math.random(),y:Math.random(),s:4+Math.random()*6,v:.0006+Math.random()*.0012,a:Math.random()*6}));
+            const P=Array.from({length:(navigator.hardwareConcurrency||4)<=4?16:30},()=>({x:Math.random(),y:Math.random(),s:4+Math.random()*6,v:.0006+Math.random()*.0012,a:Math.random()*6}));
             const B=[];function burst(x,y,n=70){for(let k=0;k<n;k++){const a=Math.random()*7,v=2+Math.random()*6;B.push({x,y,u:Math.cos(a)*v,w:Math.sin(a)*v-3,t:1,r:2+Math.random()*4,c:['#ffb21a','#f26a0a','#e8435f','#fff0b8'][k%4]})}}
             function party(){for(let k=0;k<6;k++)setTimeout(()=>burst(W*(.15+Math.random()*.7),H*(.2+Math.random()*.4)),k*250)}
             (function fall(){g.clearRect(0,0,W,H);for(const p of P){p.y=(p.y+p.v)%1;p.a+=.02;g.save();g.translate(p.x*W+Math.sin(p.a)*25,p.y*H);g.rotate(p.a);g.scale(1,.35+Math.abs(Math.cos(p.a*1.7))*.65);const s=p.s*1.3,q=g.createLinearGradient(0,-s,0,s);q.addColorStop(0,p.s>7?'#ff9d2e':'#e8435f');q.addColorStop(1,p.s>7?'#c94f00':'#8d0a2c');g.fillStyle=q;g.beginPath();g.moveTo(0,s);g.bezierCurveTo(-s*1.3,s*.2,-s*.8,-s,0,-s*.6);g.bezierCurveTo(s*.8,-s,s*1.3,s*.2,0,s);g.fill();g.restore()}for(let k=B.length;k--;){const b=B[k];b.x+=b.u;b.y+=b.w;b.w+=.08;b.u*=.98;if((b.t-=.012)<=0){B.splice(k,1);continue}g.globalAlpha=b.t;g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill()}g.globalAlpha=1;requestAnimationFrame(fall)})();
@@ -13,12 +13,12 @@ const $=id=>document.getElementById(id);
             tick();setInterval(tick,1000);
             const music=$('music');
             const musicSource='https://www.youtube-nocookie.com/embed/MVZm8bWnUV8?autoplay=1&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0&enablejsapi=1';
-            function startMusic(){
-              music.src=musicSource;
+            function startMusic(restart=false){
+              if(restart||!music.src)music.src=musicSource;
             }
             startMusic();
             $('enter').onclick=()=>{
-              startMusic();
+              startMusic(true);
               if('vibrate' in navigator) navigator.vibrate(35);
               $('gate').classList.add('open');
               document.body.classList.remove('cover-active');
