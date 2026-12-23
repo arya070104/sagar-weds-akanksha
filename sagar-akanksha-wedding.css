@@ -402,10 +402,10 @@ main section:last-child > p {
 
 .music-player {
   position: fixed;
-  left: -2px;
-  bottom: -2px;
-  width: 1px;
-  height: 1px;
+  left: -400px;
+  bottom: 0;
+  width: 320px;
+  height: 200px;
   border: 0;
   opacity: 0;
   pointer-events: none;
@@ -677,6 +677,58 @@ a:focus-visible,
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
+  }
+}
+
+/* Clear, comfortable reading across phones and larger screens. */
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: clamp(1rem, 1.2vw + .72rem, 1.12rem);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+.cover-names {
+  font-family: var(--display);
+}
+
+.mantra-verse,
+.mantra-meaning,
+.mantra-source {
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  main section {
+    padding: 1.35rem .95rem;
+  }
+
+  main section.arch {
+    padding: 4rem .95rem 1.45rem;
+  }
+
+  main section.arch > p:nth-of-type(2),
+  main section.arch > p:nth-of-type(3),
+  main section:last-child > p {
+    font-size: .94rem;
+  }
+
+  main h2 {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+    line-height: 1.25;
+  }
+
+  .mantra-verse {
+    font-size: 1rem;
+    line-height: 1.8;
   }
 }
 

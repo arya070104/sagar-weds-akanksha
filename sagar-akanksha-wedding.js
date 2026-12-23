@@ -14,16 +14,15 @@ const $=id=>document.getElementById(id);
             const music=$('music');
             const musicSource='https://www.youtube-nocookie.com/embed/MVZm8bWnUV8?autoplay=1&controls=0&loop=1&playlist=MVZm8bWnUV8&playsinline=1&rel=0&enablejsapi=1';
             function startMusic(){
-              if(!music.src)music.src=musicSource;
-              else music.contentWindow?.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}),'*');
+              music.src=musicSource;
             }
             startMusic();
             $('enter').onclick=()=>{
+              startMusic();
               if('vibrate' in navigator) navigator.vibrate(35);
               $('gate').classList.add('open');
               document.body.classList.remove('cover-active');
               setTimeout(()=>$('gate').hidden=true,1200);
-              startMusic();
             };
             const sc=$('scratch'),z=sc.getContext('2d'),gr=z.createLinearGradient(0,0,300,80);['#8c5a14','#ffe39a','#b8862c','#f6d77a'].forEach((v,k)=>gr.addColorStop(k/3,v));z.fillStyle=gr;z.fillRect(0,0,300,80);z.globalCompositeOperation='destination-out';
             let rubs=0,done=false;function reveal(){if(done)return;done=true;sc.remove();party()}
